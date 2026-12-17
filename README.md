@@ -38,19 +38,22 @@ IPIP（International Personality Item Pool，<https://ipip.ori.org>）题目与�
 
 ## GitHub Pages 部署
 
-仓库根目录直接放置 `index.html`。发布步骤：
+仓库包含两个 GitHub Actions 工作流：
 
-1. 新建或打开公开仓库，确保 `index.html` 在根目录，不要多套一层文件夹；
-2. 进入 **Settings → Pages**；
-3. **Build and deployment** 选择 **Deploy from a branch**；
-4. 分支选择 `main`，目录选择 `/(root)`，保存；
-5. 等待发布完成后访问：`https://<GitHub用户名>.github.io/mind-garden/`。
+- `.github/workflows/sync-index.yml`：把 `index.html` 快照提交到 `main` 分支；
+- `.github/workflows/deploy-pages.yml`：检查出仓库中的静态文件并部署到 GitHub Pages。
+
+首次发布时，需要在已登录的浏览器中打开仓库 **Settings → Pages**，把 **Build and deployment → Source** 选择为 **GitHub Actions**。保存后，推送 `main` 分支即可自动部署；最终地址为：
+
+`https://<GitHub用户名>.github.io/mind-garden/`
 
 ## 文件结构
 
 ```text
-index.html    # 单文件网页：样式、题目、计分逻辑和报告都在此文件内
-README.md     # 项目说明、授权、隐私和部署信息
-LICENSE       # 网页代码 MIT 许可
-.nojekyll     # 告知 GitHub Pages 不启用 Jekyll 处理
+index.html                          # 单文件网页：样式、题目、计分逻辑和报告都在此文件内
+README.md                           # 项目说明、授权、隐私和部署信息
+LICENSE                             # 网页代码 MIT 许可
+.nojekyll                           # 告知 GitHub Pages 不启用 Jekyll 处理
+.github/workflows/sync-index.yml   # 同步 index.html 快照到 main 分支
+.github/workflows/deploy-pages.yml # 部署静态站点到 GitHub Pages
 ```

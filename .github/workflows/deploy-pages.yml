@@ -25,14 +25,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Download index.html snapshot
-        run: curl -fL 'https://aka.doubaocdn.com/s/Uje3xznrWV' -o index.html
-
-      - name: Verify downloaded HTML
-        run: |
-          test -s index.html
-          grep -q '心智花园' index.html
-
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
         with:
