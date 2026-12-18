@@ -216,7 +216,9 @@ function makeReport(){
  const sortedBF=Object.entries(bf).sort((a,b)=>b[1]-a[1]);
  const topBF=sortedBF[0], lowBF=sortedBF[sortedBF.length-1];
  const gap=topBF[1]-lowBF[1];
- $("reportOverview").innerHTML=`<h4>你的本次探索摘要</h4><p>本次五维心智综合探索分为 ${v.total} 分，当前描述为「${v.stage}」。五维中相对突出的方向是「${bestKeys.join("、")}」，可以优先关注的方向是「${lowKeys.join("、")}」。大五人格中，本次相对较高的是「${topBF[0]}」，相对较低的是「${lowBF[0]}」。${gap<=10?"各维度分数较为接近，整体呈现相对均衡的分布。":"不同维度之间存在一定差异，建议结合生活场景理解，而不要将差异视为优劣。"}这些分数仅反映本次作答，不构成诊断或能力评定。</p>`;
+ const balancedBF=topBF[1]===lowBF[1];
+ const bfSummary=balancedBF?"大五人格各维度本次得分较为均衡。":`大五人格中，本次相对较高的是「${topBF[0]}」，相对较低的是「${lowBF[0]}」。`;
+ $("reportOverview").innerHTML=`<h4>你的本次探索摘要</h4><p>本次五维心智综合探索分为 ${v.total} 分，当前描述为「${v.stage}」。五维中相对突出的方向是「${bestKeys.join("、")}」，可以优先关注的方向是「${lowKeys.join("、")}」。${bfSummary}${gap<=10?"各维度分数较为接近，整体呈现相对均衡的分布。":"不同维度之间存在一定差异，建议结合生活场景理解，而不要将差异视为优劣。"}这些分数仅反映本次作答，不构成诊断或能力评定。</p>`;
  $("bigFiveScores").innerHTML=Object.entries(bf).map(([k,n])=>`<div class="mini"><b>${k}</b><strong>${n}分</strong><div class="bar"><i style="width:${n}%"></i></div></div>`).join("");
  $("stageName").textContent=v.stage;$("totalScore").textContent=v.total;radarSVG(v.scores);
  $("dimensionScores").innerHTML=keys.map(k=>`<div class="mini"><b>${k}</b><strong>${v.scores[k]}分</strong><div class="bar"><i style="width:${v.scores[k]}%"></i></div></div>`).join("");
