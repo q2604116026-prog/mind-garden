@@ -22,6 +22,12 @@ IPIP（International Personality Item Pool，<https://ipip.ori.org>）题目与�
 
 16 型人格探索题和五维心智题目为本产品原创探索题，不是经过标准化验证的临床量表，不应与大五人格量表混算或互相替代。
 
+### 计分说明
+
+- 16 型探索题按每个极性的题目平均分比较，避免不同极性题目数量不同导致原始总分天然占优；若一对极性得分接近，报告会标注为偏好接近。
+- 五维心智按维度平均分换算为 0–100 的相对分数；多个维度同分并列时，报告会同时列出并列维度；若五个维度分数相同，则标注为当前维度较为均衡。
+- 上述分数只反映本次答题中的相对倾向，不代表人格成熟度、能力高低或固定身份。
+
 ### 代码许可
 
 项目网页代码采用 MIT License，详见 [LICENSE](LICENSE)。原创探索题目的文本按 CC BY 4.0 署名方式共享：转载或改编时需注明“心智花园 Mind Garden”并附上仓库链接；如改编题目，需注明改动。
@@ -38,9 +44,8 @@ IPIP（International Personality Item Pool，<https://ipip.ori.org>）题目与�
 
 ## GitHub Pages 部署
 
-仓库包含两个 GitHub Actions 工作流：
+仓库包含一个 GitHub Actions 工作流：
 
-- `.github/workflows/sync-index.yml`：把 `index.html` 快照提交到 `main` 分支；
 - `.github/workflows/deploy-pages.yml`：检查出仓库中的静态文件并部署到 GitHub Pages。
 
 首次发布时，需要在已登录的浏览器中打开仓库 **Settings → Pages**，把 **Build and deployment → Source** 选择为 **GitHub Actions**。保存后，推送 `main` 分支即可自动部署；最终地址为：
@@ -54,6 +59,5 @@ index.html                          # 单文件网页：样式、题目、计分
 README.md                           # 项目说明、授权、隐私和部署信息
 LICENSE                             # 网页代码 MIT 许可
 .nojekyll                           # 告知 GitHub Pages 不启用 Jekyll 处理
-.github/workflows/sync-index.yml   # 同步 index.html 快照到 main 分支
 .github/workflows/deploy-pages.yml # 部署静态站点到 GitHub Pages
 ```
