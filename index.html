@@ -84,7 +84,7 @@ body:after{right:-170px;top:18%;width:300px;height:300px;box-shadow:0 0 0 35px r
 <body><main class="wrap">
 <div class="brand"><span class="brand-mark">❀</span><span>MIND GARDEN · 心智花园</span></div>
 <section id="home">
-  <div class="hero"><div class="eyebrow">A JOURNEY OF SELF-DISCOVERY</div><h1>认识自己，<br>慢慢成长。</h1><p>从人格倾向出发，探索你的内在力量、情绪模式与成长方向。每一次觉察，都是向自己靠近一点。</p><div class="chips"><span class="chip">16型人格探索</span><span class="chip">五维心智评估</span><span class="chip">专属成长报告</span></div></div>
+  <div class="hero"><div class="eyebrow">A JOURNEY OF SELF-DISCOVERY</div><h1>认识自己，<br>慢慢成长。</h1><p>从人格倾向出发，探索你的内在力量、情绪模式与成长方向。每一次觉察，都是向自己靠近一点。</p><div class="chips"><span class="chip">人格倾向探索</span><span class="chip">五维心智评估</span><span class="chip">专属成长报告</span></div></div>
   <div class="card"><h2>开启你的自我探索</h2><p class="muted">三部分共82道题，预计需要10–15分钟。请根据平时较稳定的状态作答，而不是理想中的自己。</p>
     <div class="stats"><div class="stat"><b>32题</b><span>四组人格倾向</span></div><div class="stat"><b>25题</b><span>大五人格精简版</span></div><div class="stat"><b>25题</b><span>五维心智探索</span></div></div>
     <button class="btn full" id="startBtn">开始探索 →</button><button class="btn secondary full" id="resumeBtn" style="margin-top:9px;display:none">继续上次测试</button>
@@ -128,7 +128,7 @@ body:after{right:-170px;top:18%;width:300px;height:300px;box-shadow:0 0 0 35px r
   <h3 class="section-title">值得温柔关注的成长方向</h3><div class="report-text"><h4 id="growthTitle">成长方向</h4><p id="growthText"></p></div>
   <h3 class="section-title">四组人格倾向对照</h3><p class="muted">每组分别呈现两端倾向比例：I/E、N/S、F/T、P/J。比例用于直观比较本次作答方向，不是概率或诊断。</p><div id="personalityText" class="report-text"></div>
   <h3 class="section-title">下一阶段的三个小练习</h3><div id="actionList"></div>
-  <div class="notice">题库说明：大五人格部分为参考 International Personality Item Pool（IPIP）公共领域题目选编、翻译与精简的 25 题探索版，并非完整 IPIP-50，也未经过本项目独立的信效度验证；16型倾向与五维心智题目为本产品原创探索题。大五人格精简探索与心智五维是不同构念，不可混为一谈。解释边界：人格类型仅呈现答题中的偏好倾向；五维分数是本产品自编模型的相对指标。单次自评会受到情境、心情和理解方式影响，请把报告当作反思起点，而非固定标签。</div>
+  <div class="notice">题库说明：大五人格部分为参考 International Personality Item Pool（IPIP）公共领域题目选编、翻译与精简的 25 题探索版，并非完整 IPIP-50，也未经过本项目独立的信效度验证；人格倾向与五维心智题目为本产品原创探索题。大五人格精简探索与心智五维是不同构念，不可混为一谈。解释边界：人格类型仅呈现答题中的偏好倾向；五维分数是本产品自编模型的相对指标。单次自评会受到情境、心情和理解方式影响，请把报告当作反思起点，而非固定标签。</div>
   <div class="actions no-print"><button class="btn" onclick="window.print()">打印 / 保存 PDF</button><button class="btn secondary" id="downloadBtn">下载报告数据</button><button class="btn secondary" id="shareBtn">复制结果摘要</button><button class="btn ghost" id="restartBtn">重新测试</button></div>
  </div>
 </section>
@@ -157,7 +157,7 @@ function load(){try{let d=JSON.parse(localStorage.getItem("mindGardenProgress"))
 function begin(resume=false){if(!resume){answers={mbti:{},mind:{},ipip:{}};current=0;save()}questions=allQuestions();show("quiz");renderQuestion()}
 function renderQuestion(){
  const q=questions[current],total=questions.length,ans=answers[q.part][q.id];
- $("partLabel").textContent=q.part==="mbti"?"第一部分 · 16型人格原创探索":q.part==="ipip"?"第二部分 · 大五人格精简探索":"第三部分 · 五维心智原创探索";
+ $("partLabel").textContent=q.part==="mbti"?"第一部分 · 人格倾向原创探索":q.part==="ipip"?"第二部分 · 大五人格精简探索":"第三部分 · 五维心智原创探索";
  $("countLabel").textContent=(current+1)+" / "+total;$("progressFill").style.width=((current+1)/total*100)+"%";
  $("qnum").textContent="QUESTION "+String(current+1).padStart(2,"0");
  $("questionText").textContent=q.text;$("options").innerHTML="";
